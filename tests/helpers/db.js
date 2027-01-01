@@ -31,5 +31,6 @@ export async function disconnectTestDb() {
   if (memServer) {
     await memServer.stop();
     memServer = null;
+    delete process.env.MONGODB_URI;
   }
 }
