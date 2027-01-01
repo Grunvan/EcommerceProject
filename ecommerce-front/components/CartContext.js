@@ -1,37 +1,45 @@
-import {createContext, useEffect, useState} from "react";
+import { createContext, useEffect, useRef, useState } from "react";
+import {
+  addProductToCart,
+  loadCartFromStorage,
+  removeProductFromCart,
+  saveCartToStorage,
+} from "@/lib/cart";
 
 export const CartContext = createContext({});
 
-export function CartContextProvider({children}) {
+export function CartContextProvider({ children }) {
   const ls = typeof window !== "undefined" ? window.localStorage : null;
-  const [cartProducts,setCartProducts] = useState([]);
+  const [cartProducts, setCartProducts] = useState([]);
+  const hydrated = useRef(false);
+
   useEffect(() => {
-    if (cartProducts?.length > 0) {
-      ls?.setItem('cart', JSON.stringify(cartProducts));
-    }
-  }, [cartProducts]);
-  useEffect(() => {
-    if (ls && ls.getItem('cart')) {
-      setCartProducts(JSON.parse(ls.getItem('cart')));
-    }
+    setCartProducts(loadCartFromStorage(ls));
+    hydrated.current = true;
   }, []);
+
+  useEffect(() => {
+    if (!hydrated.current) return;
+    saveCartToStorage(ls, cartProducts);
+  }, [cartProducts]);
+
   function addProduct(productId) {
-    setCartProducts(prev => [...prev,productId]);
+    setCartProducts((prev) => addProductToCart(prev, productId));
   }
+
   function removeProduct(productId) {
-    setCartProducts(prev => {
-      const pos = prev.indexOf(productId);
-      if (pos !== -1) {
-        return prev.filter((value,index) => index !== pos);
-      }
-      return prev;
-    });
+    setCartProducts((prev) => removeProductFromCart(prev, productId));
   }
+
   function clearCart() {
     setCartProducts([]);
+    saveCartToStorage(ls, []);
   }
+
   return (
-    <CartContext.Provider value={{cartProducts,setCartProducts,addProduct,removeProduct,clearCart}}>
+    <CartContext.Provider
+      value={{ cartProducts, setCartProducts, addProduct, removeProduct, clearCart }}
+    >
       {children}
     </CartContext.Provider>
   );
