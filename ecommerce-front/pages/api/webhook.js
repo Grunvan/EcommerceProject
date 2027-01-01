@@ -1,45 +1,41 @@
-import {mongooseConnect} from "@/lib/mongoose";
-const stripe = require('stripe')(process.env.STRIPE_SK);
-import {buffer} from 'micro';
-import {Order} from "@/models/Order";
+import Stripe from "stripe";
+import { buffer } from "micro";
+import { mongooseConnect } from "@/lib/mongoose";
+import { Order } from "@/models/Order";
 
-const endpointSecret = "whsec_b204ea8aa751e93d63bd6f5ba06f386c4ffa994f382b842ab8e944b2db18b7ba";
+export default async function handler(req, res) {
+  if (req.method !== "POST") {
+    return res.status(405).json({ error: "Method not allowed" });
+  }
 
-export default async function handler(req,res) {
+  const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET;
+  if (!endpointSecret) {
+    return res.status(500).json({ error: "Webhook secret is not configured" });
+  }
+
   await mongooseConnect();
-  const sig = req.headers['stripe-signature'];
+  const sig = req.headers["stripe-signature"];
+  const stripe = new Stripe(process.env.STRIPE_SK);
 
   let event;
-
   try {
     event = stripe.webhooks.constructEvent(await buffer(req), sig, endpointSecret);
   } catch (err) {
-    res.status(400).send(`Webhook Error: ${err.message}`);
-    return;
+    return res.status(400).send(`Webhook Error: ${err.message}`);
   }
 
-  // Handle the event
-  switch (event.type) {
-    case 'checkout.session.completed':
-      const data = event.data.object;
-      const orderId = data.metadata.orderId;
-      const paid = data.payment_status === 'paid';
-      if (orderId && paid) {
-        await Order.findByIdAndUpdate(orderId,{
-          paid:true,
-        })
-      }
-      break;
-    default:
-      console.log(`Unhandled event type ${event.type}`);
+  if (event.type === "checkout.session.completed") {
+    const data = event.data.object;
+    const orderId = data.metadata?.orderId;
+    const paid = data.payment_status === "paid";
+    if (orderId && paid) {
+      await Order.findByIdAndUpdate(orderId, { paid: true });
+    }
   }
 
-  res.status(200).send('ok');
+  return res.status(200).send("ok");
 }
 
 export const config = {
-  api: {bodyParser:false,}
+  api: { bodyParser: false },
 };
-
-// bright-thrift-cajole-lean, peach-regal-ardent-lawful
-// acct_1Lj5ADIUXXMmgk2a

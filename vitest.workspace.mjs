@@ -10,6 +10,7 @@ export default defineWorkspace([
         mongoose: path.resolve(__dirname, "ecommerce-front/node_modules/mongoose"),
         "next-auth": path.resolve(__dirname, "ecommerce-front/node_modules/next-auth"),
         stripe: path.resolve(__dirname, "ecommerce-front/node_modules/stripe"),
+        micro: path.resolve(__dirname, "ecommerce-front/node_modules/micro"),
       },
     },
     test: {
