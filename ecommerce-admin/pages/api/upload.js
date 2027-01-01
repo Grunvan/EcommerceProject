@@ -9,7 +9,7 @@ const bucketName = 'ivangrunin-next-ecommerce';
 
 export default async function handle(req, res) {
     await mongooseConnect();
-    await isAdminRequest(req, res);
+    if (!(await isAdminRequest(req, res))) return;
     const form = new multiparty.Form();
     const {fields, files} = await new Promise ((resolve, reject) => {
         form.parse(req, (err, fields, files) => {

@@ -1,7 +1,9 @@
-import {mongooseConnect} from "@/lib/mongoose";
-import {Order} from "@/models/Order";
+import { mongooseConnect } from "@/lib/mongoose";
+import { Order } from "@/models/Order";
+import { isAdminRequest } from "./auth/[...nextauth]";
 
-export default async function handler(req,res) {
+export default async function handler(req, res) {
   await mongooseConnect();
-  res.json(await Order.find().sort({createdAt:-1})); // -1 чтобы порядок был нисходящий 
+  if (!(await isAdminRequest(req, res))) return;
+  return res.json(await Order.find().sort({ createdAt: -1 }));
 }

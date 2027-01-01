@@ -4,7 +4,7 @@ import {Admin} from "@/models/Admin";
 
 export default async function handle(req, res) {
   await mongooseConnect();
-  await isAdminRequest(req, res);
+  if (!(await isAdminRequest(req, res))) return;
 
   if (req.method === 'POST') {
     const {email} = req.body;

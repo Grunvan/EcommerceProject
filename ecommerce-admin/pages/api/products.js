@@ -5,7 +5,7 @@ import { isAdminRequest } from "./auth/[...nextauth]";
 export default async function handle(req, res) {
     const {method} = req;
     await mongooseConnect();
-    await isAdminRequest(req, res);
+    if (!(await isAdminRequest(req, res))) return;
 
     if (method === 'GET') {
         if (req.query?.id) {
