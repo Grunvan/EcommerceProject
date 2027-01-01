@@ -1,0 +1,21 @@
+{
+  "name": "ecommerce-project-qa",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:apps": "npm --prefix ecommerce-front install --legacy-peer-deps && npm --prefix ecommerce-admin install --legacy-peer-deps",
+    "test:api": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "seed": "node tests/e2e/seed.mjs",
+    "lint:front": "npm --prefix ecommerce-front run lint",
+    "lint:admin": "npm --prefix ecommerce-admin run lint"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "@vitest/coverage-v8": "^2.1.8",
+    "mongodb-memory-server": "^10.1.2",
+    "node-mocks-http": "^1.16.1",
+    "vitest": "^2.1.8"
+  }
+}
