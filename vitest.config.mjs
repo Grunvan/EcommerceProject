@@ -1,4 +1,3 @@
-import path from "path";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
@@ -25,31 +24,5 @@ export default defineConfig({
         "**/upload.js",
       ],
     },
-    workspace: [
-      {
-        extends: true,
-        resolve: {
-          alias: {
-            "@": path.resolve(__dirname, "ecommerce-front"),
-          },
-        },
-        test: {
-          name: "front",
-          include: ["tests/api/front/**/*.test.js", "tests/unit/**/*.test.js"],
-        },
-      },
-      {
-        extends: true,
-        resolve: {
-          alias: {
-            "@": path.resolve(__dirname, "ecommerce-admin"),
-          },
-        },
-        test: {
-          name: "admin",
-          include: ["tests/api/admin/**/*.test.js"],
-        },
-      },
-    ],
   },
 });
