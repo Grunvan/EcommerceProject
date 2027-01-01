@@ -45,7 +45,7 @@ test.describe("Storefront E2E (ecommerce-front)", () => {
     await expect(page.getByText("Galaxy S24")).toBeVisible();
 
     await page.getByRole("button", { name: "+" }).first().click();
-    await expect(page.getByText("170000")).toBeVisible();
+    await expect(page.getByText("170000").first()).toBeVisible();
 
     await page.getByRole("button", { name: "-" }).first().click();
     await page.getByRole("button", { name: "-" }).first().click();

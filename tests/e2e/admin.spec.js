@@ -12,7 +12,7 @@ test.describe("Admin Panel E2E (ecommerce-admin)", () => {
 
   test("categories CRUD: create, verify in table and delete via API/UI", async ({ page, request }) => {
     await page.goto(`${ADMIN_URL}/categories`);
-    await expect(page.getByText("Smartphones")).toBeVisible();
+    await expect(page.getByRole("cell", { name: "Smartphones" })).toBeVisible();
 
     const nameInput = page.locator("form input[type='text']").first();
     await nameInput.fill("E2E Accessories");
