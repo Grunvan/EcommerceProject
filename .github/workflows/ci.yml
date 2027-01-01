@@ -28,11 +28,6 @@ jobs:
         image: mongo:6
         ports:
           - 27017:27017
-        options: >-
-          --health-cmd "mongosh --eval 'db.adminCommand("ping")'"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
     env:
       MONGODB_URI: mongodb://127.0.0.1:27017/ecommerce_ci_api
       PUBLIC_URL: http://127.0.0.1:3000
@@ -63,11 +58,6 @@ jobs:
         image: mongo:6
         ports:
           - 27017:27017
-        options: >-
-          --health-cmd "mongosh --eval 'db.adminCommand("ping")'"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
     env:
       MONGODB_URI: mongodb://127.0.0.1:27017/ecommerce_ci_e2e
       PUBLIC_URL: http://127.0.0.1:3000
