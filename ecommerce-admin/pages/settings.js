@@ -52,7 +52,7 @@ function SettingsPage({swal}) {
       {/* {isLoading && (
         <Spinner />
       )} */}
-      {isLoading && (
+      {!isLoading && (
         <>
           <label>Featured product</label>
           <select value={featuredProductId} onChange={ev => setFeaturedProductId(ev.target.value)}>
